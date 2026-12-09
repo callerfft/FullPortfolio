@@ -17,7 +17,7 @@ export const PROFILE_NODE = {
   role: 'Python Full-Stack Developer · GameDeveloper · ServerAdmission',
   title: 'Python Full-Stack · GameDev · ServerAdmission',
   status: 'Open to Work',
-  bio: 'Python Full-Stack Developer, GameDeveloper и ServerAdmission. Бэкенд и проектирование БД (Docker, Redis, PostgreSQL), Nginx, разработка игр (Godot 4), CyberSec и Pentest.',
+  bio: 'Python Full-Stack Developer, GameDeveloper и ServerAdmission. Бэкенд и проектирование БД (Docker, Redis, PostgreSQL), Nginx, разработка игр (Godot 4), CyberSec и Pentest. Собирал кластеры локального ИИ на Exo и MLX из 20+ Mac-станций.',
   color: '#ffffff',
   accent: '#c8ff32',
   x: 0,
@@ -33,12 +33,13 @@ export const PROFILE_NODE = {
     'Backend Stack: Python (FastAPI/Asyncio), Docker, Redis, PostgreSQL (Database Design)',
     'Infrastructure & Skills: Nginx, Kubernetes, ServerAdmission, Linux',
     'Bots & AI: aiogram v3, Local Bot API (2 ГБ), Real-ESRGAN, Whisper, Мультипарсинг',
+    'Local AI Infrastructure: Exo + MLX, кластер локального ИИ из 20+ Mac-станций',
     'Extra Expertise: Game Dev (Godot 4), Cybersec, Pentest, Reverse Engineering',
   ],
   domains: [
     { id: 'backend', label: 'Backend', badge: 'Docker · Redis · PostgreSQL · Nginx' },
     { id: 'cybersec', label: 'CyberSec & Reverse', badge: 'Pentest · Cybersec · Reverse' },
-    { id: 'ai', label: 'AI & Vision', badge: 'Rust + CV · Real-ESRGAN · ML' },
+    { id: 'ai', label: 'AI & Vision', badge: 'Exo · MLX · Rust + CV · Real-ESRGAN' },
     { id: 'web', label: 'Web & UI', badge: 'Next.js · TypeScript' },
     { id: 'gamedev', label: 'GameDev', badge: 'Godot 4 · Физика' },
     { id: 'bots', label: 'Bots & Parsing', badge: 'Telegram API · Parsing' },
@@ -56,7 +57,7 @@ export const RESUME_DATA = {
   role: 'Python Full-Stack Developer · GameDeveloper · ServerAdmission',
   availability: 'Open to Work · Remote / Hybrid',
   summary:
-    'Python Full-Stack Developer, GameDeveloper и ServerAdmission. Проектирую серверную архитектуру и базы данных (Docker, Redis, PostgreSQL), настраиваю Nginx и продакшен-инфраструктуру, разрабатываю игры на Godot 4 и занимаюсь кибербезопасностью и пентестом.',
+    'Python Full-Stack Developer, GameDeveloper и ServerAdmission. Проектирую серверную архитектуру и базы данных (Docker, Redis, PostgreSQL), настраиваю Nginx и продакшен-инфраструктуру, разрабатываю игры на Godot 4 и занимаюсь кибербезопасностью и пентестом. Отдельное направление — локальный ИИ: собирал кластеры на Exo и MLX из 20+ Mac-станций.',
   pdfUrl: null, // Укажите путь (например, './assets/resume.pdf'), когда добавите файл резюме
   links: {
     github: 'https://github.com/callerfft',
@@ -75,6 +76,15 @@ export const RESUME_DATA = {
         'Nginx (Reverse Proxy, SSL, Load Balancing)',
         'Kubernetes & ServerAdmission',
         'Мультипарсинг и антибот-обход',
+      ],
+    },
+    {
+      title: 'Local AI Infrastructure',
+      items: [
+        'Exo — распределённый инференс по сети устройств',
+        'MLX — фреймворк Apple для Apple Silicon',
+        'Кластер из 20+ Mac-станций',
+        'Локальные большие модели без облака',
       ],
     },
     {
@@ -180,8 +190,9 @@ export const HUBS = [
     x: -145,
     y: 265,
     description:
-      'Нейросетевой апскейл фото и видео на GPU, компьютерное зрение реального времени (Rust + Python), Whisper, AI-сериалы на Remotion и локальный ML-перевод.',
+      'Кластеры локального ИИ на Exo и MLX из 20+ Mac-станций, нейросетевой апскейл на GPU, компьютерное зрение реального времени (Rust + Python), Whisper, AI-сериалы на Remotion и локальный ML-перевод.',
     techStacks: [
+      { name: 'Exo / MLX Cluster', projects: ['local-ai-cluster'] },
       { name: 'Real-ESRGAN (Vulkan GPU)', projects: ['upscaler-bot'] },
       { name: 'Rust + 2D Kalman', projects: ['visual-controller'] },
       { name: 'MediaPipe / OpenCV', projects: ['visual-controller'] },
@@ -1243,5 +1254,57 @@ export const PROJECTS = [
     pattern: 'tactical',
     previewMode: 'physics',
     repoPath: '../../arena-breakout-2d',
+  }),
+
+  defineProject({
+    id: 'local-ai-cluster',
+    index: '17',
+    title: 'Local AI Cluster (Exo + MLX)',
+    hubs: ['ai', 'backend'],
+    categoryLabel: 'AI Infrastructure / Cluster',
+    year: '2026',
+    status: 'Infrastructure R&D',
+    role: 'AI Infrastructure & Cluster Engineer',
+    tagline: 'Кластер локального ИИ из 20+ Mac-станций на Exo и MLX: большие модели без облака и без аренды GPU.',
+    originReason:
+      'Большие модели не помещаются в память одной машины, а облачные API и аренда GPU стоят дорого и отдают данные наружу — поэтому объединил парк Mac-станций в один вычислительный кластер.',
+    valueProp:
+      'Позволяет запускать крупные языковые модели полностью локально: память и вычисления десятков Mac складываются в один пул, а данные не покидают собственную инфраструктуру.',
+    description:
+      'Инфраструктурный проект по сборке большого кластера для локального ИИ из более чем 20 Mac-станций. Основа — Exo, которая объединяет разные устройства в сеть и делит модель между ними, и MLX — фреймворк Apple, использующий унифицированную память Apple Silicon.',
+    features: [
+      { title: '20+ Mac-станций в одном кластере', detail: 'Парк рабочих станций Apple Silicon работает как единый вычислительный пул для инференса.' },
+      { title: 'Распределённый инференс на Exo', detail: 'Модель делится между узлами сети, поэтому ей не нужно целиком помещаться в память одного компьютера.' },
+      { title: 'MLX на Apple Silicon', detail: 'Нативный фреймворк Apple использует унифицированную память, где CPU и GPU делят один общий пул.' },
+      { title: 'Полностью локально', detail: 'Без облачных API и подписок: запросы и данные остаются внутри своей сети.' },
+    ],
+    stack: ['Exo', 'MLX', 'Apple Silicon', 'Distributed Inference', 'Local LLM', 'Networking'],
+    metrics: [
+      { label: 'Узлы кластера', value: '20+ Mac-станций' },
+      { label: 'Фреймворки', value: 'Exo · MLX' },
+      { label: 'Режим', value: '100% локальный ИИ' },
+    ],
+    architecture: [
+      { stage: '01. Mac Fleet', detail: 'Парк из 20+ рабочих станций Apple Silicon объединён в одну сеть.' },
+      { stage: '02. Exo Orchestration', detail: 'Exo обнаруживает устройства и распределяет слои модели по узлам.' },
+      { stage: '03. MLX Runtime', detail: 'На каждом узле MLX исполняет свою часть модели в унифицированной памяти.' },
+      { stage: '04. Local Endpoint', detail: 'Кластер отвечает как единый локальный сервис без выхода в облако.' },
+    ],
+    challenges: [
+      {
+        problem: 'Крупная модель не помещается в память одного компьютера.',
+        solution: 'Модель распределена между десятками Mac-станций: каждая держит свою часть, а Exo координирует работу узлов.',
+      },
+    ],
+    highlights: [
+      'Кластер локального ИИ из 20+ Mac-станций',
+      'Распределённый инференс на Exo и MLX без облачных сервисов',
+    ],
+    modules: ['exo/', 'mlx/', 'cluster-nodes/'],
+    bentoSpan: 'bento-span-6',
+    accent: '#2dd4bf',
+    pattern: 'nodes',
+    previewMode: 'network',
+    repoPath: '../local-ai-cluster',
   }),
 ];

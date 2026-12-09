@@ -204,6 +204,18 @@ export function renderCoverSvg(project, className = 'card-cover-svg') {
       <text x="148" y="82" fill="#f4f4f6" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">JOLT PHYSICS · D3D12</text>
       <text x="148" y="102" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">Coyote-Time + Input Buffer</text>
     `,
+    'local-ai-cluster': `
+      <rect x="58" y="44" width="364" height="212" rx="14" fill="#101014"/>
+      <path d="M107 84h264M107 124h264M107 164h264M107 204h264" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+      ${Array.from({ length: 20 }, (_, i) => {
+        const x = 84 + (i % 5) * 66;
+        const y = 70 + Math.floor(i / 5) * 40;
+        const hot = [2, 7, 12, 17].includes(i);
+        const edge = hot ? color : 'rgba(255,255,255,0.14)';
+        return `<rect x="${x}" y="${y}" width="46" height="28" rx="6" fill="${hot ? color : '#ffffff'}" fill-opacity="${hot ? 0.2 : 0.05}" stroke="${edge}" stroke-width="1.2"/><circle cx="${x + 23}" cy="${y + 14}" r="2.4" fill="${hot ? color : '#71717a'}"/>`;
+      }).join('')}
+      <text x="240" y="238" text-anchor="middle" fill="${color}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">20+ MAC · EXO · MLX</text>
+    `,
     'payment-portal': `
       <rect x="64" y="44" width="352" height="212" rx="14" fill="#101014"/>
       <rect x="84" y="66" width="148" height="78" rx="10" fill="${color}" fill-opacity="0.14"/>

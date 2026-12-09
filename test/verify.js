@@ -423,6 +423,11 @@ assert(appSource.includes('syncFloatingCloseBtn') && appSource.includes('syncCan
 assert(appSource.includes('originReason') && dataMod.PROJECTS.every(p => typeof p.originReason === 'string' && p.originReason.length > 20), 'All 16 projects define originReason and app.js renders it on detail view');
 
 const coversSource = readFileSync(resolve(rootDir, 'scripts/covers.js'), 'utf-8');
+const clusterProject = dataMod.PROJECTS.find(p => p.id === 'local-ai-cluster');
+assert(Boolean(clusterProject) && clusterProject.hubs.includes('ai') && clusterProject.stack.includes('Exo') && clusterProject.stack.includes('MLX'), 'Project "local-ai-cluster" (Exo + MLX, 20+ Mac) exists in AI hub');
+assert(dataMod.HUBS.find(h => h.id === 'ai').techStacks.some(s => /exo/i.test(s.name)), 'AI hub lists Exo / MLX Cluster stack');
+assert(/20\+\s*Mac/.test(dataMod.PROFILE_NODE.bio) && dataMod.RESUME_DATA.sections.some(s => /Local AI/i.test(s.title)), 'Profile bio and resume mention the 20+ Mac Exo/MLX cluster');
+assert(coversSource.includes("'local-ai-cluster'"), 'scripts/covers.js has a custom cover scene for local-ai-cluster');
 assert(coversSource.includes('customScenes') && /export\s+function\s+renderStackIconSvg\b/.test(coversSource), 'scripts/covers.js provides project-specific SVG scenes and renderStackIconSvg() for stack cards');
 
 assert(existsSync(resolve(rootDir, 'assets/avatar.jpg')), 'assets/avatar.jpg profile avatar file exists');
